@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For MaVelembo 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ffb6c1, #ffc0cb, #ffd1dc, #ff9eb5);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+h1 {
+    font-size: 2.5rem;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+button {
+    margin: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background-color: white;
+    color: #ff4d6d;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Hi MaVelembo 💕</h1>
+    <button onclick="reveal()">Open it 💌</button>
+    <div class="message" id="secret"></div>
+    <div id="buttons" style="display:none;">
+        <button onclick="yesClicked()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😢</button>
+    </div>
+</div>
+
+<script>
+
+// Base64 encoded message
+const encoded = "TWFWRWxlbWJvLCB3aWxsIHlvdSBiZSBteSBWYWxlbnRpbmU/";
+
+function reveal() {
+    const decoded = atob(encoded);
+    const secretDiv = document.getElementById("secret");
+    secretDiv.textContent = decoded;
+    secretDiv.style.opacity = 1;
+    document.getElementById("buttons").style.display = "block";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 500);
+
+// YES explosion
+function yesClicked() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.fontSize = "24px";
+        heart.style.transform = `translate(${Math.random()*400-200}px, ${Math.random()*400-200}px)`;
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+    }
+    alert("Yaaay 💖 You just made my heart the happiest!");
+}
+
+// NO button runs away
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+</script>
+
+</body>
+</html>
